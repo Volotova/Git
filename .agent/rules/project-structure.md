@@ -27,6 +27,8 @@ This document describes the directory layout of an Agent Platform project.
 │   │       └── code.js|code.py     # Implementation
 │   ├── conditions/                 # Conditional branching nodes
 │   │   └── <node-id>.yml
+│   ├── error-handlers/             # Project error handler (at most one)
+│   │   └── <node-id>.yml
 │   └── triggers/                   # Trigger nodes (entry points)
 │       ├── message/                # Triggered by user message
 │       ├── schedule/               # Triggered by cron/interval
@@ -50,7 +52,7 @@ This document describes the directory layout of an Agent Platform project.
 │   ├── imap/                       # IMAP email integrations
 │   └── jayguard/                   # Jayguard security integrations
 └── credentials/
-    └── <group>/                    # Credential group (e.g. llm, smtp, other)
+    └── <group>/                    # Credential group (e.g. channel, sip, other)
         └── <key>.yml               # Credential metadata (no secrets)
 ```
 
@@ -61,7 +63,7 @@ This document describes the directory layout of an Agent Platform project.
 - **Trigger nodes** are entry points — they start a scenario when an event occurs.
 - **Functions** contain reusable business logic written in JavaScript.
 - **Integrations** connect the project to external services (LLMs, email, databases, etc.).
-- **Credentials** are stored in `credentials/<group>/<key>.yml` — actual secrets are managed outside the file structure.
+- **Credentials** are stored in `credentials/<group>/<key>.yml` — actual secrets are managed outside the file structure. Integrations have no credential in the files: it is bound on each stand.
 
 ## Rules
 

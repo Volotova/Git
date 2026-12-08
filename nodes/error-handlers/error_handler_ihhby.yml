@@ -1,0 +1,11 @@
+---
+id: error_handler_ihhby
+name: Обработчик ошибок
+position:
+  x: 444
+  y: 154
+next-step: null
+next-error-step: null
+parameters:
+  collection: TestCollJS
+  function: TestFuncJS

@@ -7,5 +7,5 @@ position:
 next-step: null
 next-error-step: null
 parameters:
-  collection: TestCollJS
-  function: TestFuncJS
+  collection: TestCollPy
+  function: TestFuncPy

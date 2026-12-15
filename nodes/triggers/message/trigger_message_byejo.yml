@@ -8,3 +8,4 @@ next-step: agent_jbajl
 next-error-step: null
 parameters:
   placeholder: null
+  trigger-on: CLIENT_MESSAGE

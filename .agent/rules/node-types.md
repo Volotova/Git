@@ -23,6 +23,7 @@ An LLM-powered agent node that can use tools and hand off to other agents.
  `parameters.chat-history-limit` | number | yes | Maximum number of chat history messages to include | 50 |
  `parameters.enable-context` | boolean | yes | Whether to include conversation context in LLM calls |  |
  `parameters.handoff-agents` | handoffagents | no | Configuration for agent handoff (transfer to other agents) |  |
+ `parameters.hooks` | agenthooks | no | Agent hooks per slot, referenced by hooks collection and hook name; omitted when no hook is attached |  |
  `parameters.llm-model-key` | string | no | `id` of the LLM integration to use (see integrations/llm) | openai-llm-k8mxp2 |
  `parameters.llm-model-settings` | agentllmsettings | no | LLM generation settings (temperature, maxTokens, etc.) |  |
  `parameters.prompt-expert-mode` | agentpromptexpertmode | no | Manual control over the system prompt and the engine's built-in agent tools |  |
@@ -161,6 +162,28 @@ Triggers when a user sends a message. No additional parameters.
  `parameters.filter-rule` | map | no | Email filter rules for IMAP trigger |  |
  `parameters.imap-integration-key` | string | no | Declaration id of the IMAP integration the trigger reads mail from |  |
  `parameters.mock-payload` | imaptriggerpayloaddto | no | Mock payload used to pre-fill the test-trigger form on the UI |  |
+
+## Trigger: Event (`nodes/triggers/event/`)
+
+Catches the listed events of the client session (system events such as `livechatFinished` or custom ones).
+The trigger is global: a matching event interrupts the current wait of the scenario, including an agent in dialog mode.
+Event names are case-sensitive, contain no whitespace; `message`, the `thread_` prefix, debug commands and events the agent handles itself (`hangup`, `dtmf`, `transfer`, ...) are reserved.
+
+| YAML Field | Type | Required | Description | Example |
+------------|------|----------|-------------|---------|
+ `parameters.event-names` | list | yes | Names of the session events the trigger catches (system or custom), e.g. livechatFinished | [livechatFinished, stopSession] |
+ `parameters.mock-payload` | eventtriggermockpayloaddto | no | Mock event used to test the scenario from this trigger on the UI |  |
+
+## Project Error Handler (`nodes/error-handlers/`)
+
+At most one per project, with no edges. When a block fails and has no error branch of its own, the scenario goes
+to this node: it calls the chosen user function (JavaScript or Python, no required parameters) and then stops.
+The function reads the error with `Context.getLastStateError()`. The function is referenced by collection and name.
+
+| YAML Field | Type | Required | Description | Example |
+------------|------|----------|-------------|---------|
+ `parameters.collection` | string | no | Collection of the user function called when a block fails without its own error branch | handlers |
+ `parameters.function` | string | no | Name of the user function called when a block fails without its own error branch | onError |
 
 ## Node Layout Rules
 

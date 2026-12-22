@@ -188,10 +188,3 @@ For detailed info about parameters and response, read the corresponding file.
 - `Tts.synthesize` — Converts text to speech using the specified TTS integration and returns an audio URL. Not needed in a voice channel: the bot's replies there are synthesized automatically with the channel's TTS settings
   Schema: .agent/system-functions/Tts/synthesize.json
 
-## User Functions
-
-- `TestCollJS._.._evil` — _.._evil
-  Directory: functions/TestCollJS/_.._evil/
-- `TestCollPy.TestFuncPy` — TestFuncPy
-  Directory: functions/TestCollPy/TestFuncPy/
-

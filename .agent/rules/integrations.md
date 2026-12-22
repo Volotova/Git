@@ -2,7 +2,7 @@
 
 Integrations are stored in `integrations/<type>/` directories. Each integration is a separate YAML file named `<key>.yml`.
 
-All integrations (LLM, MCP, SMTP, database, inbound channel, RAG, SIP, ASR, TTS, IMAP and JayGuard) are declarations: their `key` is a declaration id, the same on every stand the project is moved to, and they carry no credential.
+All integrations (LLM, MCP, SMTP, database, inbound channel, operator channel, RAG, SIP, ASR, TTS, IMAP and JayGuard) are declarations: their `key` is a declaration id, the same on every stand the project is moved to, and they carry no credential.
 The credential of such an integration is NOT stored in git: after the project is imported or pulled on a stand, the user binds a credential to the integration on that stand.
 Do NOT add `credential-key` to these files and do NOT create credentials in `credentials/` for them.
 
@@ -69,6 +69,18 @@ Unless the user explicitly asks for direct access, always use `is-direct-access:
 
 A telephony channel references its SIP trunk, ASR and TTS by their `key` in `settings` (`sipTrunkKey`, `asrIntegrationKey`, `ttsIntegrationKey`).
 A channel that authenticates at its messenger (e.g. a Telegram bot token) is imported without the token and stays inactive until the user binds a credential on the stand.
+A channel transfers dialogues to the operator channel whose `key` is in `operator-channel-key`.
+
+## Operator Channel (`integrations/operator-channels/`)
+
+| YAML Field | Type | Required | Description | Example |
+------------|------|----------|-------------|---------|
+ `config` | map | no | Type-specific settings without secrets |  |
+ `key` | string | yes | Declaration id of the operator channel, the same on every stand. Inbound channels reference it in `operatorChannelKey` |  |
+ `name` | string | yes | Human-readable operator channel name |  |
+ `type` | string | yes | Operator channel type | CHAT2DESK |
+
+Types: `AIMYCHAT`, `CHAT2DESK`, `OPERATORAPI`, `JIVOSITE`, `WEBIM`. Secrets are never stored: an Aimychat or Chat2Desk channel is imported without its API key and a Webim channel without its outgoing secret; they stay inactive until the user binds a credential or enters the secret on the stand. The Operator API key and the Webim incoming secret are generated anew. A Jivo channel is imported without `apiEndpoint`, the unique URL of the Jivo channel: the user enters it on the stand, and pull keeps the value of the stand.
 
 ## RAG (`integrations/rag/`)
 
@@ -127,6 +139,7 @@ A channel that authenticates at its messenger (e.g. a Telegram bot token) is imp
  `enabled` | boolean | no | Whether JayGuard is enabled. Absent means enabled |  |
  `key` | string | yes | Declaration id of the JayGuard integration, the same on every stand |  |
  `name` | string | yes | Human-readable integration name |  |
+ `streaming-enabled` | boolean | no | Stream the answer through JayGuard: true — streaming, false — one atomic check; not set — the stand default |  |
 
 ## Credentials
 

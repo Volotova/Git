@@ -27,11 +27,14 @@ This document describes the directory layout of an Agent Platform project.
 │   │       └── code.js|code.py     # Implementation
 │   ├── conditions/                 # Conditional branching nodes
 │   │   └── <node-id>.yml
+│   ├── error-handlers/             # Project error handler (at most one)
+│   │   └── <node-id>.yml
 │   └── triggers/                   # Trigger nodes (entry points)
 │       ├── message/                # Triggered by user message
 │       ├── schedule/               # Triggered by cron/interval
 │       ├── webhook/                # Triggered by HTTP webhook
-│       └── imap/                   # Triggered by incoming email
+│       ├── imap/                   # Triggered by incoming email
+│       └── event/                  # Triggered by a session event (system or custom)
 ├── functions/
 │   └── <collection-name>/
 │       └── <function-name>/
@@ -43,6 +46,7 @@ This document describes the directory layout of an Agent Platform project.
 │   ├── llm/                        # LLM model integrations
 │   ├── databases/                  # Database connections
 │   ├── inbound-channels/           # Messaging channel integrations
+│   ├── operator-channels/          # Operator (live chat) channels the inbound channels transfer dialogues to
 │   ├── rag/                        # RAG (Retrieval-Augmented Generation) integrations
 │   ├── sip/                        # SIP telephony integrations
 │   ├── asr/                        # Automatic Speech Recognition

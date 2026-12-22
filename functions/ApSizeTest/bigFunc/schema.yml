@@ -1,0 +1,7 @@
+---
+id: bigFunc
+name: bigFunc
+description: AP-3555 test function intentionally over the 4 MB per-entity limit
+response-description: test
+parameters: []
+language: JAVASCRIPT

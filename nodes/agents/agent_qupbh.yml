@@ -30,7 +30,7 @@ parameters:
       role role role role role role role role role role role role role role role role
       role role role role role role role role role role role role role role role role
       role role role role role role role role role role role role role role role role
-      role role role role role role role role role '
+      role role role role role role role role role r'
     goal: 'goal goal goal goal goal goal goal goal goal goal goal goal goal goal goal
       goal goal goal goal goal goal goal goal goal goal goal goal goal goal goal goal
       goal goal goal goal goal goal goal goal goal goal goal goal goal goal goal goal
@@ -81,7 +81,7 @@ parameters:
       goal goal goal goal goal goal goal goal goal goal goal goal goal goal goal goal
       goal goal goal goal goal goal goal goal goal goal goal goal goal goal goal goal
       goal goal goal goal goal goal goal goal goal goal goal goal goal goal goal goal
-      goal '
+      goal g'
     instructions: instructions instructions instructions instructions instructions
       instructions instructions instructions instructions instructions instructions
       instructions instructions instructions instructions instructions instructions
@@ -6492,7 +6492,7 @@ parameters:
       instructions instructions instructions instructions instructions instructions
       instructions instructions instructions instructions instructions instructions
       instructions instructions instructions instructions instructions instructions
-      instructions instructions instruc
+      instructions instructions instruct
     query-override: ""
   tools: []
   handoff-agents:

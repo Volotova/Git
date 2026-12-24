@@ -5,7 +5,7 @@
     "properties" : {
       "filters" : {
         "type" : "object",
-        "description" : "Filter criteria for deletion. Must not be empty: an empty filter is rejected",
+        "description" : "Filter criteria for deletion",
         "properties" : { },
         "required" : [ ]
       }

@@ -9,7 +9,7 @@
       },
       "filters" : {
         "type" : "object",
-        "description" : "Filter criteria. Must not be empty: an empty filter is rejected",
+        "description" : "Filter criteria",
         "properties" : { },
         "required" : [ ]
       },
